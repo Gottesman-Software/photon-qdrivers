@@ -1,0 +1,21 @@
+{
+  "cases": [
+    {
+      "distribution": "strawberryfields",
+      "error": "cannot import name 'simps' from 'scipy.integrate' (/Users/dela/qdriver-jss-release-audit-20261123/venv-sf/lib/python3.14/site-packages/scipy/integrate/__init__.py)",
+      "error_type": "ImportError",
+      "status": "failed",
+      "system": "Strawberry Fields",
+      "tested_path": "two-mode Gaussian simulation",
+      "version": "0.23.0"
+    }
+  ],
+  "claim_boundary": "Package-specific smoke tests confirm only the recorded host paths. They are not a common-workload latency benchmark and do not validate vendor hardware.",
+  "environment": {
+    "machine": "arm64",
+    "platform": "macOS-15.7.4-arm64-arm-64bit-Mach-O",
+    "python": "3.14.7"
+  },
+  "schema": "qdriver-external-release-smoke-v1",
+  "suite": "strawberry"
+}

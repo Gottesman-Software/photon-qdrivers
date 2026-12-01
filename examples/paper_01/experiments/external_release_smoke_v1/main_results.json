@@ -1,0 +1,93 @@
+{
+  "cases": [
+    {
+      "distribution": "pennylane",
+      "observations": {
+        "backline_in_stable_wheel": false,
+        "bell_probabilities": [
+          0.4999999999999999,
+          0.0,
+          0.0,
+          0.4999999999999999
+        ],
+        "boundary": "default.qubit host simulation; no Backline transport or accelerator hardware"
+      },
+      "status": "passed",
+      "system": "PennyLane",
+      "tested_path": "two-qubit default.qubit execution",
+      "version": "0.45.1"
+    },
+    {
+      "distribution": "perceval-quandela",
+      "observations": {
+        "boundary": "local SLOS simulation; no remote processor or detector acquisition",
+        "output_probabilities": {
+          "|0,1>": 0.4999999999999999,
+          "|1,0>": 0.5000000000000001
+        }
+      },
+      "status": "passed",
+      "system": "Perceval",
+      "tested_path": "two-mode SLOS simulation",
+      "version": "1.3.1"
+    },
+    {
+      "distribution": "qibolab",
+      "observations": {
+        "boundary": "typed sequence construction; no controller configuration or hardware execution",
+        "operations": [
+          "Pulse",
+          "Delay",
+          "Acquisition"
+        ],
+        "sequence_duration": 48.0
+      },
+      "status": "passed",
+      "system": "Qibolab",
+      "tested_path": "typed pulse/acquisition sequence construction",
+      "version": "0.2.18"
+    },
+    {
+      "distribution": "openqasm3",
+      "observations": {
+        "boundary": "source parsing only; no target lowering or acquisition result",
+        "statement_count": 6,
+        "statement_types": [
+          "Include",
+          "QubitDeclaration",
+          "ClassicalDeclaration",
+          "QuantumGate",
+          "QuantumGate",
+          "QuantumMeasurementStatement"
+        ]
+      },
+      "status": "passed",
+      "system": "OpenQASM 3",
+      "tested_path": "parse a gate-and-measurement program",
+      "version": "1.0.2"
+    },
+    {
+      "distribution": "qick",
+      "observations": {
+        "boundary": "library import only; program construction requires a board-specific SoC configuration",
+        "exposed_host_api": [
+          "QickConfig",
+          "QickProgram",
+          "AveragerProgram"
+        ]
+      },
+      "status": "passed",
+      "system": "QICK",
+      "tested_path": "load the host API without a board configuration",
+      "version": "0.2.450"
+    }
+  ],
+  "claim_boundary": "Package-specific smoke tests confirm only the recorded host paths. They are not a common-workload latency benchmark and do not validate vendor hardware.",
+  "environment": {
+    "machine": "arm64",
+    "platform": "macOS-15.7.4-arm64-arm-64bit-Mach-O",
+    "python": "3.14.7"
+  },
+  "schema": "qdriver-external-release-smoke-v1",
+  "suite": "main"
+}

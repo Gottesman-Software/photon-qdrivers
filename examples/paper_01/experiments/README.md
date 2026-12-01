@@ -29,6 +29,20 @@ p6_board_reference_v1/
   board_result.frame             digest-bound software-board result
   control_result.frame           normalized P4 acquisition result
   bridge_summary.json            software/MMIO comparison and claim boundary
+run_jss_benchmark.py             host-side scalability and fault-injection benchmark
+plot_jss_scalability.gp          gnuplot source for the scalability figure
+jss_benchmark_v1/
+  manifest.json                  suite identity and per-file SHA-256 digests
+  scalability.csv                31-repetition timings for 8--4096 instructions
+  fault_injection.csv            ten prespecified malformed inputs and rejections
+  summary.json                   slopes, largest case, environment, claim boundary
+run_external_release_smoke.py    bounded host checks of current third-party releases
+external_release_smoke_v1/
+  manifest.json                  SHA-256 digests and execution boundary
+  main_results.json              five passing host paths
+  strawberry_results.json        preserved Strawberry Fields import failure
+  README.md                      environment and scope of the release audit
+plot_reference_figures.py        vector redraw of manuscript Figures 2--5 from reference_v1/data
 ```
 
 The committed `reference_v1`, `rtl_reference_v1`, and
@@ -143,3 +157,54 @@ The verifier regenerates this digest byte-for-byte under Python 3.10.18,
 This is board-ready software and Icarus register-interface evidence. It is not
 a synthesized or deployed Red Pitaya result and contains no measured physical
 timing or optical data.
+
+## JSS Benchmark
+
+`run_jss_benchmark.py` measures program construction, compilation, envelope
+serialization, RTL lowering, output size, and peak traced Python allocation for
+sequential one-tick modulator programs of 8, 32, 128, 512, 2048, and 4096
+instructions, with 31 repetitions per size after one warm-up call. It also runs
+ten prespecified malformed inputs at the program, profile, transport, and RTL
+layers and requires every one to be rejected.
+
+The committed `jss_benchmark_v1` records were produced under CPython 3.15.0 on
+arm64 macOS. Wall-clock values characterize that host; rerunning the generator
+on another machine produces a new suite rather than reproducing these timings.
+The verifier checks the stored records against the manifest:
+
+```bash
+.venv/bin/python examples/paper_01/experiments/run_jss_benchmark.py --verify
+gnuplot -c examples/paper_01/experiments/plot_jss_scalability.gp \
+  examples/paper_01/experiments/jss_benchmark_v1/scalability.csv scalability.pdf
+```
+
+The immutable benchmark suite digest is:
+
+```text
+19d4ac667d5438c7c6a06e149ace1d2d5fb655af91ee41f9f6bd36c8e17bcb72
+```
+
+## Current-Release Audit
+
+`run_external_release_smoke.py` exercises one public host-only path in each of
+PennyLane, Perceval, Qibolab, OpenQASM 3, QICK, and Strawberry Fields. The
+records in `external_release_smoke_v1` were captured on 23 November 2026; see
+that directory's README for the exact environments. The audit is not a
+cross-package latency benchmark and does not validate vendor hardware.
+
+```bash
+python examples/paper_01/experiments/run_external_release_smoke.py \
+  --suite main --output main_results.json
+```
+
+## Manuscript Figures 2--5
+
+`plot_reference_figures.py` redraws the phase, loss, timing, and saturation
+figures as vector PDFs from the committed `reference_v1/data` CSVs. It requires
+Matplotlib and NumPy and writes `figure_reference_suite.pdf` (one figure per
+page) plus individual PDF and PNG files:
+
+```bash
+python examples/paper_01/experiments/plot_reference_figures.py \
+  examples/paper_01/experiments/reference_v1/data figures-out
+```

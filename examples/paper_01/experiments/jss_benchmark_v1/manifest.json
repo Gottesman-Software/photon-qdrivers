@@ -1,0 +1,10 @@
+{
+  "files": {
+    "fault_injection.csv": "c2874771e8280bb3c9b4162809feecbfe0341210313f206f702091b8b5d4b6fd",
+    "scalability.csv": "95b4efbee3a0b97c378f698e1653b15ddafb30f1f00795e107c6c68da07b5ddf",
+    "script": "537372a6d7d0f6073ac265cbf5fe9d8916d54bc10a49f552eab858de7a39636f",
+    "summary.json": "a2c8a67a01690f9f3c89f58f235df4e8ab9e139e96668e579cbd4a8d9d239fd8"
+  },
+  "suite_digest": "19d4ac667d5438c7c6a06e149ace1d2d5fb655af91ee41f9f6bd36c8e17bcb72",
+  "suite_id": "qdriver-jss-benchmark-v1"
+}

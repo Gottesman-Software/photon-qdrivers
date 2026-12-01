@@ -1,0 +1,11 @@
+case_id,layer,rejected,exception,message
+instruction_capacity,profile,True,ControlResourceError,Control program requires 16 instructions; profile 'jss-benchmark-profile' supports at most 15.
+unknown_profile_channel,profile,True,ControlValidationError,Control channel 'modulator/0' is not present in hardware profile 'jss-benchmark-profile'.
+profile_role_mismatch,profile,True,ControlValidationError,Control channel 'modulator/0' is 'modulator' in the program but 'source' in profile 'jss-benchmark-profile'.
+unsupported_event_kind,profile,True,ControlValidationError,Hardware profile 'jss-benchmark-profile' does not support event kind 'modulator_pulse'.
+overlapping_events,program,True,ControlValidationError,Control events 'a' and 'b' overlap on channel 'modulator/0'.
+event_beyond_period,program,True,ControlValidationError,Control event 'late' ends after the repetition period.
+invalid_transport_protocol,transport,True,ControlValidationError,Unsupported native control protocol 'BAD'.
+missing_rtl_channel,rtl,True,ControlValidationError,RTL channel_map is missing compiled channels: modulator/0
+invalid_rtl_format,rtl,True,ControlValidationError,Unsupported RTL instruction format version 2.
+unsupported_rtl_acquisition,rtl,True,ControlValidationError,RTL schedule engine v1 supports count acquisitions only: acquire
