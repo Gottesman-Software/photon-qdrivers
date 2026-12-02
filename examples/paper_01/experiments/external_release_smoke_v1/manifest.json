@@ -1,0 +1,11 @@
+{
+  "schema": "qdriver-external-release-smoke-manifest-v1",
+  "created_for": "Journal of Systems and Software release audit",
+  "date": "2026-11-23",
+  "claim_boundary": "Package-specific host checks only; no cross-package latency ranking or vendor-hardware validation.",
+  "files": {
+    "../run_external_release_smoke.py": "fcf66ce3c8c0b219cae756a3001886ac3e53082666385a46786324cd826bf924",
+    "main_results.json": "563d969b0e3461244a30d06916eb314ae47b64dc2e152fa80c7536abddf62a42",
+    "strawberry_results.json": "7c33e81197c6021b5f9bd014d63a0271415499679a51f0955edf000e43bc2c59"
+  }
+}

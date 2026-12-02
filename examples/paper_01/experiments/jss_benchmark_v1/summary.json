@@ -1,0 +1,47 @@
+{
+  "claim_boundary": "Wall-clock timings characterize this host and Python implementation; they are not FPGA, board, or optical measurements.",
+  "compiler_log_log_slope": 0.961486,
+  "environment": {
+    "implementation": "CPython",
+    "platform": "Darwin-25.2.0-arm64-arm-64bit-Mach-O",
+    "processor": "arm",
+    "python": "3.15.0"
+  },
+  "fault_cases": 10,
+  "fault_cases_rejected": 10,
+  "largest_case": {
+    "build_median_ms": 10.399166,
+    "build_q1_ms": 10.341062,
+    "build_q3_ms": 10.515459,
+    "compile_median_ms": 43.305125,
+    "compile_peak_kib": 4223.081,
+    "compile_q1_ms": 43.09325,
+    "compile_q3_ms": 43.50702,
+    "compile_throughput_events_per_s": 94584.648,
+    "compiled_digest": "988b67dcbe34e3d8e04ca056883f259334d42f69e0492cfbb9a777fde7ef2004",
+    "compiled_json_bytes": 970250,
+    "envelope_digest": "0655b4890e69761fbbb62a8b094817e9b4b87883140b83fa64823349953969ff",
+    "envelope_json_bytes": 1085470,
+    "envelope_median_ms": 42.737209,
+    "envelope_q1_ms": 42.547562,
+    "envelope_q3_ms": 42.907542,
+    "instructions": 4096,
+    "repetitions": 31,
+    "rtl_digest": "533603e81b9090ca52ae66db7eb7c97cb63f5839e06afc1d2177f9afb2d6509d",
+    "rtl_hex_bytes": 135168,
+    "rtl_lower_median_ms": 31.425083,
+    "rtl_lower_q1_ms": 31.294916,
+    "rtl_lower_q3_ms": 31.59475
+  },
+  "repetitions_per_size": 31,
+  "rtl_lower_log_log_slope": 0.959087,
+  "sizes": [
+    8,
+    32,
+    128,
+    512,
+    2048,
+    4096
+  ],
+  "suite_id": "qdriver-jss-benchmark-v1"
+}
