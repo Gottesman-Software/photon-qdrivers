@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import importlib
+import inspect
 import math
 from collections.abc import Mapping, Sequence
 from typing import Any
@@ -207,11 +208,21 @@ def _build_execution(
     }
 
 
+def _accepts_keyword(function: Any, name: str) -> bool:
+    try:
+        return name in inspect.signature(function).parameters
+    except (TypeError, ValueError):
+        return False
+
+
 def _run_solver(dq: Any, execution: Mapping[str, Any]) -> Any:
     exp_ops = [operator for _, operator in execution["observables"]]
     kwargs = {"exp_ops": exp_ops}
     solver_options = dict(execution["solver_options"])
-    if hasattr(dq, "Options"):
+    solver = dq.sesolve if execution["solver"] == "sesolve" else dq.mesolve
+    # dynamiqs < 0.3.7 takes an Options object; 0.3.7+ still defines Options but
+    # expects its fields (progress_meter, save_states, ...) as solver keywords.
+    if hasattr(dq, "Options") and _accepts_keyword(solver, "options"):
         solver_options.setdefault("progress_meter", False)
         kwargs["options"] = dq.Options(**solver_options)
     else:
